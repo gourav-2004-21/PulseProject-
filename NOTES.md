@@ -7,4 +7,4 @@
 4. **Injectable Clock for Testing:** `createApp({ now })` accepts a custom clock function so tests can deterministically simulate 15s heartbeats and 61s minute rollovers without `sleep()`.
 
 ## One Thing the AI Got Wrong (Fixed by Hand)
-- *(Fill in one concrete issue you caught and fixed—for example, if the AI initially computed elapsed time on the client or forgot to guard `POST /calls` against double-taps.)*
+- The initial `POST /calls` implementation did not guard against rapid double-taps, which could create two concurrent active calls and double-debit ₹1. I fixed this by adding server-side active-call idempotency (returning the existing active call if one is already open for the caller) alongside a client-side `busy` lock on the Call button.
